@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FieldScore — рейтинг спортивных площадок Ставрополя</title>
+  <meta name="description" content="Найди спортивную площадку в Ставрополе: футбол, волейбол, баскетбол. Рейтинги, фото, карта, маршруты." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">🏟️ <span>FieldScore</span></a>
+      <nav class="nav">
+        <a href="#hero">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#map">Карта</a>
+        <a href="#profile">Профиль</a>
+      </nav>
+      <div class="header-xp">
+        <span class="xp-badge">⚡ <span id="headerXp">0</span> XP</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="container hero-inner">
+      <h1>Сделаем спортивные площадки <span class="accent">Ставрополя</span> лучше вместе</h1>
+      <p class="hero-sub">Найди подходящую площадку, оцени состояние оборудования, построй маршрут и получай XP за активность.</p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-primary">Найти площадку</a>
+        <a href="#profile" class="btn btn-outline">Стать контрибьютором</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>20</b><span>площадок</span></div>
+        <div class="stat"><b>1 300+</b><span>отзывов</span></div>
+        <div class="stat"><b>4.3</b><span>средний рейтинг</span></div>
+        <div class="stat"><b>24/7</b><span>актуальность</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="container">
+      <h2 class="section-title">Каталог площадок</h2>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Поиск по названию или адресу..." />
+        <select id="sportFilter">
+          <option value="">Все виды спорта</option>
+          <option>Футбол</option><option>Волейбол</option><option>Баскетбол</option>
+          <option>Воркаут</option><option>Теннис</option><option>Плавание</option>
+          <option>Единоборства</option><option>Тренажёрный зал</option>
+          <option>Мультиспорт</option><option>Лёгкая атлетика</option>
+        </select>
+        <select id="typeFilter">
+          <option value="">Тип объекта</option>
+          <option>Открытая площадка</option><option>Зал</option>
+          <option>Стадион</option><option>Дворовая</option>
+        </select>
+        <select id="priceFilter">
+          <option value="">Цена</option>
+          <option value="free">Бесплатно</option>
+          <option value="paid">Платно</option>
+        </select>
+        <select id="lightFilter">
+          <option value="">Освещение</option>
+          <option value="yes">Есть</option>
+          <option value="no">Нет</option>
+        </select>
+        <select id="sortFilter">
+          <option value="rating">По рейтингу</option>
+          <option value="reviews">По отзывам</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="results-info"><span id="resultsCount">0</span> площадок найдено</div>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </div>
+  </section>
+
+  <section id="map" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title light">Карта Ставрополя</h2>
+      <div id="leafletMap" class="map"></div>
+    </div>
+  </section>
+
+  <!-- это профиль-->
+  <section id="profile" class="section">
+    <div class="container">
+      <h2 class="section-title">Личный кабинет</h2>
+      <div class="profile-grid">
+        <div class="profile-card">
+          <div class="avatar">🏅</div>
+          <h3 id="userName">Гость</h3>
+          <p class="level" id="userLevel">Новичок</p>
+          <div class="xp-bar"><div id="xpFill" class="xp-fill"></div></div>
+          <p class="xp-text"><span id="userXp">0</span> XP</p>
+          <div class="profile-stats">
+            <div><b id="userCheckins">0</b><span>чекинов</span></div>
+            <div><b id="userReviews">0</b><span>отзывов</span></div>
+            <div><b id="userFavs">0</b><span>избранных</span></div>
+          </div>
+        </div>
+        <div class="achievements">
+          <h3>Ачивки</h3>
+          <div class="ach-list">
+            <div class="ach" id="ach1">🥇 <span>Первый чекин</span></div>
+            <div class="ach" id="ach2">📸 <span>Фото-репортёр</span></div>
+            <div class="ach" id="ach3">✍️ <span>5 отзывов</span></div>
+            <div class="ach" id="ach4">🏆 <span>Топ-контрибьютор</span></div>
+          </div>
+        </div>
+        <div class="top-list">
+          <h3>Топ контрибьюторов</h3>
+          <ol>
+            <li>Анна К. — 3 240 XP</li>
+            <li>Дмитрий П. — 2 890 XP</li>
+            <li>Сергей М. — 2 150 XP</li>
+            <li>Ольга В. — 1 870 XP</li>
+            <li>Иван Р. — 1 420 XP</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 FieldScore — Ставрополь. Сделано с ❤️ для спортивного сообщества.</p>
+      <p class="small">Данные хранятся локально. Соответствие 152-ФЗ: согласие на обработку, шифрование, серверы в РФ.</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
